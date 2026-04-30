@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version)",
+      "Bash(dotnet list:*)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet --list-runtimes)",
+      "Bash(dotnet tool:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet publish:*)",
+      "Bash(Start-Process \"E:\\\\AI2.0\\\\cc\\\\tools\\\\IPlocationmon\\\\publish\\\\IpMonitor.exe\")",
+      "Bash(tasklist)",
+      "Bash(powershell.exe -Command \"Get-Process | Where-Object { $_Name -like ''''*IpMonitor*'''' } | Select-Object Name, Id, CPU, WorkingSet\")",
+      "Bash(powershell.exe -Command \":*)",
+      "Bash(powershell.exe -File:*)",
+      "Bash(npm --version)",
+      "Bash(npx --version)"
+    ]
+  }
+}

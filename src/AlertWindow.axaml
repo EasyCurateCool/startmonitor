@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="IpMonitor.AlertWindow"
+        Title="IP 警告"
+        Width="400"
+        SizeToContent="Height"
+        SystemDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        Topmost="True"
+        ShowInTaskbar="True"
+        WindowStartupLocation="Manual"
+        CanResize="False">
+
+  <Border x:Name="AlertCard"
+          CornerRadius="14"
+          BorderThickness="2"
+          BorderBrush="#FF3333"
+          Padding="28,20,28,24">
+
+    <Border.Background>
+      <SolidColorBrush Color="#F2100818"/>
+    </Border.Background>
+
+    <StackPanel Spacing="14">
+
+      <!-- 标题行 + 关闭 -->
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBlock Text="⚠" FontSize="24" Foreground="#FF4444" VerticalAlignment="Center"/>
+          <TextBlock Text="IP 地址警告" FontSize="19" FontWeight="Bold"
+                     Foreground="#FF5555" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Button Grid.Column="1" Content="✕" Click="OnDismiss"
+                Background="Transparent" Foreground="#662222"
+                BorderThickness="0" FontSize="14"
+                Padding="6,2" Cursor="Hand"/>
+      </Grid>
+
+      <!-- 分割线 -->
+      <Border Height="1" Background="#44330000"/>
+
+      <!-- IP 地址 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="当前 IP" Foreground="#885555" FontSize="11"/>
+        <TextBlock x:Name="TxtAlertIp"
+                   Foreground="#FFCCCC"
+                   FontSize="17"
+                   FontWeight="Bold"
+                   FontFamily="Consolas,Courier New,Monospace"/>
+      </StackPanel>
+
+      <!-- 国家 -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="归属地" Foreground="#885555" FontSize="11"/>
+        <TextBlock x:Name="TxtAlertCountry"
+                   Foreground="#FF5555"
+                   FontSize="28"
+                   FontWeight="Bold"/>
+      </StackPanel>
+
+      <!-- 提示文字 -->
+      <TextBlock x:Name="TxtAutoClose"
+                 Text=""
+                 Foreground="#664444"
+                 FontSize="10"
+                 HorizontalAlignment="Right"/>
+
+      <!-- 确认按钮 -->
+      <Button Content="  知道了  " Click="OnDismiss"
+              HorizontalAlignment="Stretch"
+              HorizontalContentAlignment="Center"
+              Background="#33220000"
+              Foreground="#FF8888"
+              BorderBrush="#44330000"
+              BorderThickness="1"
+              CornerRadius="8"
+              Padding="0,10"
+              FontSize="14"
+              Cursor="Hand"/>
+
+    </StackPanel>
+  </Border>
+</Window>

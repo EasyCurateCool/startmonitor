@@ -1,0 +1,153 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="IpMonitor.MainWindow"
+        Title="IP Monitor"
+        SizeToContent="WidthAndHeight"
+        SystemDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        WindowStartupLocation="Manual"
+        CanResize="False">
+
+  <Window.Styles>
+
+    <!-- 统一正文字号 22px -->
+    <Style Selector="TextBlock.info">
+      <Setter Property="FontSize"          Value="22"/>
+      <Setter Property="FontFamily"        Value="Consolas,Courier New,Monospace"/>
+      <Setter Property="FontWeight"        Value="Bold"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- IP 徽章 -->
+    <Style Selector="Button.badge">
+      <Setter Property="Background"        Value="#1A1A3A"/>
+      <Setter Property="Foreground"        Value="#4455AA"/>
+      <Setter Property="BorderBrush"       Value="#2A2A5A"/>
+      <Setter Property="BorderThickness"   Value="1"/>
+      <Setter Property="CornerRadius"      Value="4"/>
+      <Setter Property="Padding"           Value="5,1"/>
+      <Setter Property="FontSize"          Value="10"/>
+      <Setter Property="FontWeight"        Value="Bold"/>
+      <Setter Property="Cursor"            Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.badge:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#22224A"/>
+      <Setter Property="Foreground" Value="#6677CC"/>
+    </Style>
+
+    <!-- 图标按钮（刷新/停靠/关闭） -->
+    <Style Selector="Button.icon">
+      <Setter Property="Background"        Value="Transparent"/>
+      <Setter Property="Foreground"        Value="#444466"/>
+      <Setter Property="BorderThickness"   Value="0"/>
+      <Setter Property="Padding"           Value="5,0"/>
+      <Setter Property="FontSize"          Value="16"/>
+      <Setter Property="Cursor"            Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#00AAFF"/>
+    </Style>
+    <Style Selector="Button.icon.danger:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#FF5555"/>
+    </Style>
+
+    <!-- 右键菜单 -->
+    <Style Selector="ContextMenu">
+      <Setter Property="Background"      Value="#22223A"/>
+      <Setter Property="BorderBrush"     Value="#44AAAAFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="MenuItem">
+      <Setter Property="Foreground" Value="#D0D0E8"/>
+      <Setter Property="FontSize"   Value="11"/>
+      <Setter Property="Padding"    Value="10,5"/>
+    </Style>
+    <Style Selector="MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="#33446688"/>
+    </Style>
+    <Style Selector="Separator">
+      <Setter Property="Background" Value="#33AAAAFF"/>
+      <Setter Property="Height"     Value="1"/>
+      <Setter Property="Margin"     Value="4,2"/>
+    </Style>
+
+  </Window.Styles>
+
+  <!-- 圆角卡片 -->
+  <Border x:Name="Card"
+          Background="#D21A1A2E"
+          CornerRadius="10"
+          BorderBrush="#33AAAAFF"
+          BorderThickness="1"
+          Padding="12,7,8,7"
+          PointerPressed="OnPointerPressed"
+          PointerMoved="OnPointerMoved"
+          PointerReleased="OnPointerReleased">
+
+    <Border.ContextMenu>
+      <ContextMenu>
+        <MenuItem Header="刷新 IP"    Click="OnRefreshClick"/>
+        <Separator/>
+        <MenuItem x:Name="MenuDock"
+                  Header="📌 停靠到顶部"
+                  Click="OnDockToggle"/>
+        <Separator/>
+        <MenuItem Header="退出"       Click="OnCloseClick"/>
+      </ContextMenu>
+    </Border.ContextMenu>
+
+    <!-- 单行：[IP] [IP地址·] 国家 | 时间 ⊞ ↺ ✕ -->
+    <StackPanel Orientation="Horizontal" Spacing="8">
+
+      <!-- IP 展开/收起徽章 -->
+      <Button x:Name="BtnToggleIp"
+              Classes="badge"
+              Content="IP"
+              Click="OnToggleIp"
+              ToolTip.Tip="显示 / 隐藏 IP"/>
+
+      <!-- IP 地址（默认隐藏） -->
+      <StackPanel x:Name="PanelIp" Orientation="Horizontal" Spacing="8" IsVisible="False">
+        <TextBlock x:Name="TxtIp" Classes="info" Foreground="#CCCCFF" Text="—"/>
+        <TextBlock Classes="info" Foreground="#2A2A55" Text="·"/>
+      </StackPanel>
+
+      <!-- 国家 -->
+      <TextBlock x:Name="TxtCountry" Classes="info" Foreground="#00D4FF" Text="检测中"/>
+
+      <!-- 分隔 -->
+      <TextBlock Classes="info" Foreground="#2A2A55" Text="|"/>
+
+      <!-- 北京时间 -->
+      <TextBlock x:Name="TxtClock" Classes="info" Foreground="#FFD580" Text="--:--"/>
+
+      <!-- 停靠按钮 -->
+      <Button x:Name="BtnDock"
+              Classes="icon"
+              Content="⊟"
+              Click="OnDockToggle"
+              ToolTip.Tip="停靠到顶部"/>
+
+      <!-- 刷新按钮 -->
+      <Button Classes="icon"
+              Content="↺"
+              Click="OnRefreshClick"
+              ToolTip.Tip="立即刷新 IP"/>
+
+      <!-- 关闭按钮 -->
+      <Button Classes="icon danger"
+              Content="✕"
+              Click="OnCloseClick"
+              ToolTip.Tip="退出"/>
+
+    </StackPanel>
+  </Border>
+
+</Window>

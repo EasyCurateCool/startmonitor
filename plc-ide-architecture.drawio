@@ -1,0 +1,152 @@
+<mxfile host="app.diagrams.net" modified="2026-04-21T00:00:00.000Z" agent="AI Assistant" version="1.0">
+  <diagram name="PLC IDE Architecture" id="plc-ide-arch">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- 用户层容器 -->
+        <mxCell id="user-layer" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;verticalAlign=top;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="user-layer-title" value="用户层 (User Layer)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="480" y="50" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="user-layer-desc" value="工控工程师 / 集成商 / 运维工程师 / 设备厂商 / 公司内部测试人员" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="240" y="80" width="720" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- 应用层容器 -->
+        <mxCell id="app-layer" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="1120" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="app-layer-title" value="应用层 (Application Layer)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="460" y="190" width="240" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- 传统 IDE -->
+        <mxCell id="ide-traditional" value="传统 IDE (子项 A)&#xa;WPF/.NET 8" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="230" width="200" height="90" as="geometry"/>
+        </mxCell>
+        
+        <!-- WEB IDE -->
+        <mxCell id="ide-web" value="WEB IDE (子项 B)&#xa;React + Node" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="230" width="200" height="90" as="geometry"/>
+        </mxCell>
+        
+        <!-- PLC 项目工程迁移工具 -->
+        <mxCell id="plc-migration" value="PLC 项目工程迁移工具 (子项 C)&#xa;WPF 桌面程序" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="230" width="280" height="90" as="geometry"/>
+        </mxCell>
+        
+        <!-- 共享内核层容器 -->
+        <mxCell id="shared-core-layer" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="1120" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="shared-core-title" value="共享内核层 (Shared Core)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="460" y="410" width="240" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- IEC 61131-3 编译器内核 -->
+        <mxCell id="iec-compiler" value="IEC 61131-3 编译器内核&#xa;(ANTLR4 + LLVM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="200" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- PLCopen XML 项目工程模型 -->
+        <mxCell id="plcopen-xml" value="PLCopen XML&#xa;项目工程模型" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="320" y="450" width="200" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 硬件描述文件 -->
+        <mxCell id="device-desc" value="硬件描述文件&#xa;(Device Description)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="450" width="200" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- AI 辅助内核 -->
+        <mxCell id="ai-core" value="AI 辅助内核&#xa;(LLM Gateway)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="450" width="200" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 通用控件库 -->
+        <mxCell id="control-lib" value="通用控件库&#xa;(LD/FBD 图形)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="540" width="200" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 许可证与更新服务 -->
+        <mxCell id="license-service" value="许可证与更新服务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="540" width="200" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 基础设施层容器 -->
+        <mxCell id="infra-layer" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="1120" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="infra-layer-title" value="基础设施层 (Infrastructure)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="460" y="690" width="240" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- 自研 PLC -->
+        <mxCell id="plc-g1" value="自研 PLC&#xa;(G1 系列)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="730" width="140" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 自研 I/O 耦合器 -->
+        <mxCell id="io-coupler" value="自研 I/O&#xa;耦合器" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="730" width="140" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- EtherCAT 总线设备 -->
+        <mxCell id="ethercat" value="EtherCAT&#xa;总线设备" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="730" width="140" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 主流伺服/变频器 -->
+        <mxCell id="servo-driver" value="主流伺服&#xa;/变频器" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="620" y="730" width="140" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 西门子 PLC -->
+        <mxCell id="siemens-plc" value="西门子 PLC&#xa;(源头)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="730" width="140" height="70" as="geometry"/>
+        </mxCell>
+        
+        <!-- 连接线：用户层 → 应用层 -->
+        <mxCell id="arrow-user-to-app" value="" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#6c8ebf;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="120" as="sourcePoint"/>
+            <mxPoint x="600" y="180" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 连接线：应用层 → 共享内核层 -->
+        <mxCell id="arrow-app-to-core-1" value="" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#82b366;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180" y="320" as="sourcePoint"/>
+            <mxPoint x="320" y="400" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-app-to-core-2" value="" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#82b366;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="320" as="sourcePoint"/>
+            <mxPoint x="600" y="400" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-app-to-core-3" value="" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#82b366;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="320" as="sourcePoint"/>
+            <mxPoint x="880" y="400" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- 连接线：共享内核层 → 基础设施层 -->
+        <mxCell id="arrow-core-to-infra" value="" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#9673a6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="620" as="sourcePoint"/>
+            <mxPoint x="600" y="680" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

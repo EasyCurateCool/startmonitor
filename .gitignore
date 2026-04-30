@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Logs
+log/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots (if any)
+*.png
+*.jpg
+
+# Claude settings
+.claude/settings.local.json
